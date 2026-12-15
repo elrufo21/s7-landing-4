@@ -1,57 +1,73 @@
-import { Autoplay } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { testimonialsData } from '../../data/landingData';
-import { RevealOnScroll } from '../common/RevealOnScroll';
+import { testimonialsTwoData } from '../../data/landingData';
 
 export function TestimonialsSection() {
   return (
-    <div className="testimonial-style-one-area default-padding">
+    <div
+      className="testimonials-style-two-area bg-dark default-padding-top half-shape-light-bottom"
+      style={{ backgroundImage: `url(${testimonialsTwoData.bgImage})` }}
+    >
       <div className="container">
-        <div className="row align-center">
-          <div className="col-lg-4">
-            <RevealOnScroll className="testimonial-thumb">
-              <div className="thumb-item">
-                <img src={testimonialsData.thumbImage} alt="Testimonials" />
-                <div className="mini-shape">
-                  <img src={testimonialsData.miniShape} alt="Decoration" />
-                </div>
-              </div>
-            </RevealOnScroll>
+        <div className="row">
+          <div className="col-lg-8 offset-lg-2">
+            <div className="site-heading text-light text-center">
+              <h4 className="sub-title">{testimonialsTwoData.subTitle}</h4>
+              <h2 className="title split-text">{testimonialsTwoData.title}</h2>
+              <div className="devider" />
+            </div>
           </div>
+        </div>
+      </div>
 
-          <div className="col-lg-7 offset-lg-1">
-            <Swiper
-              className="testimonial-carousel"
-              modules={[Autoplay]}
-              slidesPerView={1}
-              loop
-              autoplay={{ delay: 4500, disableOnInteraction: false }}
-            >
-              {testimonialsData.items.map((item) => (
-                <SwiperSlide key={item.author}>
-                  <div className="testimonial-style-one">
-                    <div className="item">
-                      <div className="content">
-                        <div className="rating">
-                          {Array.from({ length: item.rating }).map((_, idx) => (
-                            <i key={idx} className="fas fa-star" />
-                          ))}
+      <div className="container">
+        <div className="row">
+          <div className="col-lg-12">
+            <div className="testimonial-style-two-carousel swiper">
+              <Swiper
+                modules={[Autoplay, Pagination]}
+                slidesPerView={2}
+                spaceBetween={30}
+                loop
+                autoplay={{ delay: 4500, disableOnInteraction: false }}
+                pagination={{ el: '.testimonial-style-two-carousel .swiper-pagination', clickable: true }}
+                breakpoints={{
+                  0: { slidesPerView: 1, spaceBetween: 16 },
+                  992: { slidesPerView: 2, spaceBetween: 30 },
+                }}
+              >
+                {testimonialsTwoData.items.map((item) => (
+                  <SwiperSlide key={item.author}>
+                    <div className="testimonial-style-two">
+                      <img src={testimonialsTwoData.quoteImage} alt="Quote" />
+                      <div className="top-info">
+                        <h3>{item.title}</h3>
+                        <div className="testimonial-rating">
+                          <i className="fas fa-star" />
+                          <i className="fas fa-star" />
+                          <i className="fas fa-star" />
+                          <i className="fas fa-star" />
+                          <i className="fas fa-star-half-alt" />
                         </div>
-                        <h2>{item.heading}</h2>
+                      </div>
+                      <div className="info">
                         <p>{item.quote}</p>
                       </div>
                       <div className="provider">
-                        <i className="flaticon-quote" />
-                        <div className="info">
+                        <div className="content">
                           <h4>{item.author}</h4>
-                          <span>{item.role}</span>
+                          <span>{item.country}</span>
+                        </div>
+                        <div className="thumb">
+                          <img src={item.logo} alt={item.author} />
                         </div>
                       </div>
                     </div>
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+              <div className="swiper-pagination" />
+            </div>
           </div>
         </div>
       </div>

@@ -2,86 +2,52 @@ import { servicesData } from '../../data/landingData';
 import { RevealOnScroll } from '../common/RevealOnScroll';
 
 export function ServicesSection() {
-  const firstService = servicesData.items[0];
-  const restServices = servicesData.items.slice(1);
-
   return (
     <div
       id="services"
-      className="services-style-one-area default-padding bg-gray bg-cover"
+      className="services-style-two-area default-padding bottom-less bg-cover bg-gray"
       style={{ backgroundImage: `url(${servicesData.bgImage})` }}
     >
-      <div
-        className="center-shape"
-        style={{ backgroundImage: `url(${servicesData.centerShape})` }}
-      />
-      <div className="service-style-one-items">
-        <div className="container">
-          <div className="row align-center">
-            <div className="col-lg-8 mb-30 mb-xs-50 mb-md-50">
+      <div className="container">
+        <div className="row">
+          <div className="col-xl-6 offset-xl-3 col-lg-8 offset-lg-2">
+            <div className="site-heading text-center">
               <h4 className="sub-title">{servicesData.subTitle}</h4>
               <h2 className="title split-text">{servicesData.title}</h2>
-              <a className="btn btn-theme btn-md radius animation" href={servicesData.ctaHref}>
-                {servicesData.ctaLabel}
-              </a>
+              <div className="devider" />
             </div>
-
-            {firstService && (
-              <div className="col-lg-4 mb-30">
-                <RevealOnScroll delay={firstService.delay}>
-                  <div className="services-style-one-item">
-                    <div className="icon">
-                      <img src={firstService.icon} alt={firstService.title} />
-                    </div>
-                    <h4>
-                      <a href={firstService.href}>{firstService.title}</a>
-                    </h4>
-                    <p>{firstService.description}</p>
-                    <a href={firstService.href} className="round-btn" aria-label={firstService.title}>
-                      <svg
-                        width="20"
-                        height="18"
-                        viewBox="0 0 20 18"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M1 17L17 1H7.8" stroke="white" strokeWidth="2" />
-                      </svg>
-                    </a>
-                  </div>
-                </RevealOnScroll>
-              </div>
-            )}
           </div>
+        </div>
+      </div>
 
-          <div className="row align-center">
-            {restServices.map((service) => (
-              <div key={service.title} className="col-lg-4 mb-30">
-                <RevealOnScroll delay={service.delay}>
-                  <div className="services-style-one-item">
-                    <div className="icon">
-                      <img src={service.icon} alt={service.title} />
+      <div className="container">
+        <div className="row">
+          {servicesData.items.map((service) => (
+            <div key={service.title} className="col-xl-4 col-md-6 mb-30">
+              <RevealOnScroll delay={service.delay}>
+                <div className={`services-style-two ${service.active ? 'active' : ''}`}>
+                  <div className="thumb">
+                    <img src={service.image} alt={service.title} />
+                    <div className="title">
+                      <a href={service.href}>
+                        <div className="icon">
+                          <img src={service.icon} alt={service.title} />
+                        </div>
+                        <h4>{service.title}</h4>
+                      </a>
                     </div>
-                    <h4>
-                      <a href={service.href}>{service.title}</a>
-                    </h4>
+                  </div>
+                  <div className="info">
                     <p>{service.description}</p>
-                    <a href={service.href} className="round-btn" aria-label={service.title}>
-                      <svg
-                        width="20"
-                        height="18"
-                        viewBox="0 0 20 18"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M1 17L17 1H7.8" stroke="white" strokeWidth="2" />
-                      </svg>
-                    </a>
+                    <div className="button">
+                      <a href={service.href}>Read More</a>
+                      <div className="devider" />
+                    </div>
                   </div>
-                </RevealOnScroll>
-              </div>
-            ))}
-          </div>
+                </div>
+              </RevealOnScroll>
+            </div>
+          ))}
         </div>
       </div>
     </div>

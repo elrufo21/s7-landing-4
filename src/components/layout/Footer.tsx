@@ -1,52 +1,29 @@
-import { useState, type FormEvent } from 'react';
-import { footerData, tenkiConfig } from '../../data/landingData';
+import { footerTwoData, tenkiConfig } from '../../data/landingData';
 
 export function Footer() {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
   const currentYear = new Date().getFullYear();
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-  };
 
   return (
     <footer
-      id="contact"
-      className="bg-dark text-light bg-cover"
-      style={{ backgroundImage: `url(${footerData.bgImage})` }}
+      className="bg-dark footer-style-two text-light bg-cover"
+      style={{ backgroundImage: `url(${footerTwoData.bgImage})` }}
     >
-      <div className="footer-shape">
-        <div className="item">
-          <img src={footerData.shape1} alt="Shape" />
-        </div>
-        <div className="item">
-          <img src={footerData.shape2} alt="Shape" />
-        </div>
-      </div>
-
       <div className="container">
         <div className="f-items relative pt-70 pb-120 pt-xs-0 pb-xs-50">
           <div className="row">
             <div className="col-lg-4 col-md-6 footer-item pr-50 pr-xs-15">
               <div className="f-item about">
                 <img className="logo" src={tenkiConfig.logoLight} alt={tenkiConfig.brandName} />
-                <p>{footerData.aboutText}</p>
-                <div className="opening-hours">
-                  <h5>Opening Hours</h5>
-                  <ul>
-                    {footerData.hours.map((item) => (
-                      <li key={item.day}>
-                        <div className="working-day">{item.day}</div>
-                        <div className="marker" />
-                        <div className="working-hour">{item.hour}</div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <p>{footerTwoData.aboutText}</p>
+                <ul className="footer-social">
+                  {tenkiConfig.socialLinks.map((social) => (
+                    <li key={social.label}>
+                      <a href={social.href} aria-label={social.label}>
+                        <i className={social.iconClass} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
@@ -54,7 +31,7 @@ export function Footer() {
               <div className="f-item link">
                 <h4 className="widget-title">Our Company</h4>
                 <ul>
-                  {footerData.companyLinks.map((link) => (
+                  {footerTwoData.companyLinks.map((link) => (
                     <li key={link.label}>
                       <a href={link.href}>{link.label}</a>
                     </li>
@@ -67,7 +44,7 @@ export function Footer() {
               <div className="f-item link">
                 <h4 className="widget-title">Our Services</h4>
                 <ul>
-                  {footerData.serviceLinks.map((link) => (
+                  {footerTwoData.serviceLinks.map((link) => (
                     <li key={link.label}>
                       <a href={link.href}>{link.label}</a>
                     </li>
@@ -77,44 +54,27 @@ export function Footer() {
             </div>
 
             <div className="col-lg-4 col-md-6 footer-item">
-              <h4 className="widget-title">Newsletter</h4>
-              <p>{footerData.newsletterText}</p>
-              <div className="f-item newsletter">
-                <form onSubmit={handleSubmit}>
-                  <input
-                    type="email"
-                    placeholder="Your Email"
-                    className="form-control"
-                    name="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                  <button type="submit" aria-label="Subscribe">
-                    <svg
-                      width="20"
-                      height="18"
-                      viewBox="0 0 20 18"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path d="M1 17L17 1H7.8" stroke="#232323" strokeWidth="2" />
-                    </svg>
-                  </button>
-                </form>
-                {subscribed && (
-                  <p className="text-info mt-2 mb-0">Subscribed successfully!</p>
-                )}
-              </div>
-              <ul className="footer-social">
-                {tenkiConfig.socialLinks.map((social) => (
-                  <li key={social.label}>
-                    <a href={social.href} aria-label={social.label}>
-                      <i className={social.iconClass} />
-                    </a>
+              <div className="f-item contact">
+                <h4 className="widget-title">Get in touch</h4>
+                <ul>
+                  <li>
+                    <i className="fas fa-map-marker-alt" />
+                    <p>{footerTwoData.address}</p>
                   </li>
-                ))}
-              </ul>
+                  <li>
+                    <i className="fas fa-phone-alt" />
+                    <p>
+                      {footerTwoData.phones[0]} <br /> {footerTwoData.phones[1]}
+                    </p>
+                  </li>
+                  <li>
+                    <i className="fas fa-envelope" />
+                    <p>
+                      {footerTwoData.emails[0]} <br /> {footerTwoData.emails[1]}
+                    </p>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

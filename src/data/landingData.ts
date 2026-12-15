@@ -7,64 +7,62 @@ export interface NavItem {
 export interface BannerSlide {
   bgImage: string;
   shapeImage: string;
-  subtitle: string;
-  title: string;
+  titleLine1: string;
+  titleLine2: string;
+  description: string;
   ctaLabel: string;
   ctaHref: string;
+  illustration: string;
 }
 
-export interface AccordionItem {
-  id: string;
+export interface FeatureItem {
+  icon: string;
   title: string;
-  content: string;
+  description: string;
+  delay: number;
 }
 
-export interface ServiceItem {
+export interface ServiceCard {
+  image: string;
   icon: string;
   title: string;
   description: string;
   href: string;
-  delay: number;
-}
-
-export interface ProcessStep {
-  image: string;
-  step: string;
-  title: string;
-  description: string;
   active?: boolean;
   delay: number;
-}
-
-export interface TeamMember {
-  image: string;
-  role: string;
-  name: string;
-  active?: boolean;
-  delay: number;
-}
-
-export interface ProjectItem {
-  image: string;
-  category: string;
-  title: string;
-  description: string;
-  href: string;
 }
 
 export interface TestimonialItem {
-  rating: number;
-  heading: string;
+  title: string;
   quote: string;
   author: string;
-  role: string;
+  country: string;
+  logo: string;
+}
+
+export interface GalleryProject {
+  image: string;
+  shape: string;
+  category: string;
+  title: string;
+  href: string;
+  active?: boolean;
+  delay: number;
+}
+
+export interface FunFactItem {
+  value: number;
+  operator: string;
+  label: string;
 }
 
 export interface BlogPost {
   image: string;
+  tag: string;
   author: string;
   date: string;
   title: string;
+  excerpt?: string;
   href: string;
   delay: number;
 }
@@ -73,12 +71,8 @@ export const tenkiConfig = {
   brandName: 'Tekni',
   logo: 'assets/img/logo.png',
   logoLight: 'assets/img/logo-light-solid.png',
-  address: '70240 Avenue of the Moon, California',
-  phone: '+4733378901',
-  ctaButton: {
-    label: 'Get consultant',
-    href: '#contact',
-  },
+  questionLabel: 'Have any Questions?',
+  questionEmail: 'info@bestup.com',
   socialLinks: [
     { iconClass: 'fab fa-facebook-f', href: '#facebook', label: 'Facebook' },
     { iconClass: 'fab fa-twitter', href: '#twitter', label: 'Twitter' },
@@ -93,10 +87,9 @@ export const navigationItems: NavItem[] = [
     label: 'Pages',
     href: '#about',
     children: [
+      { label: 'Features', href: '#features' },
       { label: 'About Us', href: '#about' },
-      { label: 'Process', href: '#process' },
       { label: 'Why Choose Us', href: '#choose' },
-      { label: 'Team', href: '#team' },
       { label: 'Projects', href: '#projects' },
     ],
   },
@@ -105,152 +98,93 @@ export const navigationItems: NavItem[] = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const bannerSlides: BannerSlide[] = [
-  {
-    bgImage: 'assets/img/banner/1.jpg',
-    shapeImage: 'assets/img/shape/1.png',
-    subtitle: 'Smart Technology',
-    title: 'Transforming Ideas Tech Solutions',
-    ctaLabel: 'Discover More',
-    ctaHref: '#about',
-  },
-  {
-    bgImage: 'assets/img/banner/2.jpg',
-    shapeImage: 'assets/img/shape/1.png',
-    subtitle: 'Best Value Solutions',
-    title: 'Seamless Technology for IT business',
-    ctaLabel: 'Discover More',
-    ctaHref: '#about',
-  },
-];
-
-export const aboutData = {
-  subTitle: 'About Our Company',
-  title: 'Discover Innovative Solutions & Technology',
-  description:
-    'Work to understand your issues and are driven to ask better questions in the pursuit of making work. Me contained explained my education. Vulgar as hearts by garret. Perceived determine departure explained no forfeited he something an.',
-  mainImage: 'assets/img/about/1.jpg',
-  bottomIllustration: 'assets/img/illustration/4.png',
-  shapeLeft1: 'assets/img/shape/3.png',
-  shapeLeft2: 'assets/img/shape/4.png',
-  stats: [
-    { iconClass: 'flaticon-license', value: 36, operator: '+', label: 'Years of experience' },
-    { iconClass: 'flaticon-global', value: 120, operator: 'K', label: 'Worldwide Clients' },
-  ],
-  accordion: [
+export const bannerData = {
+  bgImage: 'assets/img/shape/banner-2.jpg',
+  slides: [
     {
-      id: 'acc-1',
-      title: 'Security System',
-      content:
-        'Bennings appetite disposed me subjects an. To no indulgence diminution so discovered mr apartments. Are off under folly death wrote cause.',
+      bgImage: 'assets/img/shape/banner-2.jpg',
+      shapeImage: 'assets/img/shape/2.png',
+      titleLine1: 'Best IT Solution',
+      titleLine2: 'Service Company',
+      description:
+        'Values-driven company that provides affordable, marketing tools for ambitious people and teams.',
+      ctaLabel: 'Get Consultant',
+      ctaHref: '#contact',
+      illustration: 'assets/img/illustration/2.png',
     },
     {
-      id: 'acc-2',
-      title: 'Risk Management',
-      content:
-        'Cennings appetite disposed me subjects an. To no indulgence diminution so discovered mr apartments. Are off under folly death wrote cause.',
+      bgImage: 'assets/img/shape/banner-2.jpg',
+      shapeImage: 'assets/img/shape/2.png',
+      titleLine1: 'Strategies for',
+      titleLine2: 'Enduring Success',
+      description:
+        'Values-driven company that provides affordable, marketing tools for ambitious people and teams.',
+      ctaLabel: 'Get Consultant',
+      ctaHref: '#contact',
+      illustration: 'assets/img/illustration/3.png',
     },
-    {
-      id: 'acc-3',
-      title: 'Cloud Migration',
-      content:
-        'Tennings appetite disposed me subjects an. To no indulgence diminution so discovered mr apartments. Are off under folly death wrote cause.',
-    },
-  ] as AccordionItem[],
+  ] as BannerSlide[],
 };
 
-export const servicesData = {
-  bgImage: 'assets/img/shape/banner.jpg',
-  centerShape: 'assets/img/shape/5.png',
-  subTitle: 'Our Services',
-  title: 'Techincal solutions that revolutionize your business.',
-  ctaLabel: 'View all services',
-  ctaHref: '#projects',
+export const featuresData = {
+  arrowShape: 'assets/img/shape/21.png',
+  title: 'Discover Innovative Technical Solution',
+  description:
+    'Our agency’s aim is always to take the product to market as quickly as possible and use iterative software development approach until we achieve all business goals and fulfil market & user needs',
+  metricValue: '$3 Million',
+  metricLabel: 'In value due to increased team productivity',
   items: [
     {
-      icon: 'assets/img/icon/1.png',
-      title: 'IT Design',
+      icon: 'assets/img/icon/5.png',
+      title: 'It control solutions',
       description:
-        'Pianoforte solicitude so decisively mention diminution the particular. Real fond attachment her partiality.',
-      href: '#projects',
+        'Excellence projecting devonshire dispatched remarkably process. Surrounded sir motionless she end literature. Gay direction neglected but supported yet her.',
       delay: 0,
     },
     {
-      icon: 'assets/img/icon/2.png',
-      title: 'Analytic Solutions',
+      icon: 'assets/img/icon/6.png',
+      title: 'Teamwork Advanced',
       description:
-        'Technical solicitude so decisively mention diminution the particular. Real fond attachment her partiality.',
-      href: '#projects',
-      delay: 100,
-    },
-    {
-      icon: 'assets/img/icon/3.png',
-      title: 'Risk Management',
-      description:
-        'International solicitude so decisively mention diminution the particular. Real fond attachment her partiality.',
-      href: '#projects',
-      delay: 200,
-    },
-    {
-      icon: 'assets/img/icon/4.png',
-      title: 'Firewall Advance',
-      description:
-        'Directions solicitude so decisively mention diminution the particular. Real fond attachment her partiality.',
-      href: '#projects',
+        'Anotoinng projecting devonshire dispatched remarkably process. Surrounded sir motionless she end literature. Gay direction neglected but supported yet her.',
       delay: 300,
     },
-  ] as ServiceItem[],
+  ] as FeatureItem[],
 };
 
-export const processData = {
-  shapeImage: 'assets/img/shape/11.png',
-  subTitle: 'Our Process',
-  title: 'Steps of Recruitment work process',
-  steps: [
+export const servicesData = {
+  bgImage: 'assets/img/shape/27.png',
+  subTitle: 'What we do',
+  title: 'Techincal solutions that helps Tech business.',
+  items: [
     {
-      image: 'assets/img/about/3.jpg',
-      step: '01',
-      title: 'Differentiate from the competition',
-      description: 'Capitalize on low hanging fruit to identify a ballpark value added.',
+      image: 'assets/img/service/1.jpg',
+      icon: 'assets/img/icon/7.png',
+      title: 'Analytic Solutions',
+      description:
+        'Continue indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse.',
+      href: '#projects',
       active: true,
       delay: 0,
     },
     {
-      image: 'assets/img/about/6.jpg',
-      step: '02',
-      title: 'Target the right people effectively',
-      description: 'Override the digital divide with additional clickthroughs from DevOps.',
+      image: 'assets/img/service/3.jpg',
+      icon: 'assets/img/icon/9.png',
+      title: 'Firewall Advance',
+      description:
+        'Librarian indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse.',
+      href: '#projects',
       delay: 150,
     },
     {
-      image: 'assets/img/about/5.jpg',
-      step: '03',
-      title: 'Communicate your story consistently',
-      description: 'Nanotechnology immersion along the information highway will close loop.',
+      image: 'assets/img/service/2.jpg',
+      icon: 'assets/img/icon/8.png',
+      title: 'Risk Management',
+      description:
+        'Technic indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse.',
+      href: '#projects',
       delay: 300,
     },
-  ] as ProcessStep[],
-};
-
-export const chooseUsData = {
-  coverBg: 'assets/img/banner/7.jpg',
-  shapeImage: 'assets/img/shape/17.png',
-  watermark: 'Technology',
-  title: 'Be at the forefront of the new innovation',
-  items: [
-    {
-      title: 'Best Business Consulting',
-      description:
-        'Seeing rather her you not esteem men settle genius excuse. International Deal say over you age from. Comparison new ham melancholy son themselves.',
-      delay: 0,
-    },
-    {
-      title: '24/7 Customer Support',
-      description:
-        'Together rather her you not esteem men settle genius excuse. Deal say over you age from. Comparison new ham melancholy son.',
-      delay: 300,
-    },
-  ],
+  ] as ServiceCard[],
 };
 
 export const partnerData = {
@@ -268,121 +202,192 @@ export const partnerData = {
   ],
 };
 
-export const teamData = {
-  bgImage: 'assets/img/shape/banner.jpg',
-  subTitle: 'Team Members',
-  title: 'Meet our experts',
-  members: [
-    { image: 'assets/img/team/1.jpg', role: 'CEO & Founder', name: 'Aleesha Brown', active: true, delay: 0 },
-    { image: 'assets/img/team/2.jpg', role: 'Product Manager', name: 'Kevin Martin', delay: 100 },
-    { image: 'assets/img/team/3.jpg', role: 'Financial Consultant', name: 'Sarah Albert', delay: 200 },
-    { image: 'assets/img/team/4.jpg', role: 'Developer', name: 'Aleesha Brown', delay: 300 },
-  ] as TeamMember[],
-};
-
-export const projectsData = {
-  subTitle: 'Popular Projects',
-  title: 'Our most recent Completed Projects',
-  items: [
+export const aboutTwoData = {
+  shapeImage: 'assets/img/shape/10.png',
+  image1: 'assets/img/about/5.jpg',
+  image2: 'assets/img/about/6.jpg',
+  certIcon: 'assets/img/icon/10.png',
+  certText: 'Certified Company',
+  subTitle: 'About our company',
+  title: 'Discover Innovative Solutions & Technology',
+  steps: [
     {
-      image: 'assets/img/projects/1.jpg',
-      category: 'Cloud Migration',
-      title: 'Future of cloud computing',
+      number: '01',
+      title: 'Planning & strategy',
       description:
-        'Excellence projecting is devonshire dispatched remarkably on estimating. Side in so life past. Continue indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse.',
-      href: '#projects',
+        'Facilisis leo vel fringilla est ullamcorper. Posuere urna nec tincidunt praesent semper feugiat nibh pulvinar neque laoreet',
+      delay: 0,
     },
     {
-      image: 'assets/img/projects/2.jpg',
-      category: 'Artificial Intelligence',
-      title: 'AI & Automation Solutions',
+      number: '02',
+      title: 'Testing & quality assurance',
       description:
-        'Excellence projecting is devonshire dispatched remarkably on estimating. Side in so life past. Continue indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse.',
-      href: '#projects',
+        'Techincal leo vel fringilla est ullamcorper. Posuere urna nec tincidunt praesent semper feugiat nibh pulvinar neque laoreet',
+      delay: 300,
     },
-  ] as ProjectItem[],
-};
-
-export const requestCallData = {
-  titleLine1: 'Looking for a First-Class',
-  titleLine2: 'Business Consultant?',
-  ctaLabel: 'Request a Call',
-  ctaHref: '#contact',
-  counters: [
-    { value: 638, operator: '+', label: 'Business advices given over 30 years' },
-    { value: 95, operator: '%', label: 'Business Excellence awards achieved' },
   ],
 };
 
-export const testimonialsData = {
-  thumbImage: 'assets/img/illustration/5.png',
-  miniShape: 'assets/img/shape/19.png',
+export const chooseTwoData = {
+  title: 'Preparing for your success trusted source',
+  description:
+    'We believe in four pillars of influence that drive our growth. This is ingrained in everything we do We use technology to create a better and smarter environment.',
+  bullets: ['IT Consultancy', 'Technical Support', 'Atlantic silverside parrotfish barbeled'],
+  expertiseBg: 'assets/img/banner/7.jpg',
+  years: '28',
+  yearsLabel: 'Years of experience',
+  videoUrl: 'https://www.youtube.com/embed/owhuBrGIOsE?autoplay=1',
+  watchLabel: 'WATCH PROCESS',
+  illustration: 'assets/img/illustration/6.png',
+  shape: 'assets/img/shape/8.png',
+  clientsCount: 846,
+  clientsOperator: 'K',
+  clientsLabel: 'Worldwide Clients',
+};
+
+export const testimonialsTwoData = {
+  bgImage: 'assets/img/shape/34.png',
+  quoteImage: 'assets/img/shape/quote.png',
+  subTitle: 'Testimonials',
+  title: 'Clients Feedback',
   items: [
     {
-      rating: 5,
-      heading: 'The best service ever',
+      title: 'Great Service',
       quote:
-        '“Targeting consultation discover apartments. Indulgence off under folly death wrote cause her way spite. Plan upon yet way get cold spot its week. Almost do am or limits hearts. Resolve parties but why she shewing.”',
-      author: 'Matthew J. Wyman',
-      role: 'Senior Consultant',
+        'Contrasted dissimilar get joy you instrument out reasonably. Again keeps at no meant stuff. To perpetual do existence northward as difficult preserved daughters. Continued at up to zealously necessary breakfast. Surrounded sir motionless she end literature. Gay direction neglected but supported yet her.',
+      author: 'Aleesha Brown',
+      country: 'United States',
+      logo: 'assets/img/logo/01.png',
     },
     {
-      rating: 5,
-      heading: 'Awesome Business opportunities',
+      title: 'Best Always',
       quote:
-        '“Consultation discover apartments. Indulgence off under folly death wrote cause her way spite. Plan upon yet way get cold spot its week. Almost do am or limits hearts. Resolve parties but why she shewing.”',
-      author: 'Anthom Bu Spar',
-      role: 'Marketing Manager',
+        'Contrasted dissimilar get joy you instrument out reasonably. Again keeps at no meant stuff. To perpetual do existence northward as difficult preserved daughters. Continued at up to zealously necessary breakfast. Surrounded sir motionless she end literature. Gay direction neglected but supported yet her.',
+      author: 'Kevin Martin',
+      country: 'Australia',
+      logo: 'assets/img/logo/04.png',
+    },
+    {
+      title: 'Highly Recommended',
+      quote:
+        'Contrasted dissimilar get joy you instrument out reasonably. Again keeps at no meant stuff. To perpetual do existence northward as difficult preserved daughters. Continued at up to zealously necessary breakfast. Surrounded sir motionless she end literature. Gay direction neglected but supported yet her.',
+      author: 'Sarah Albert',
+      country: 'Germany',
+      logo: 'assets/img/logo/05.png',
     },
   ] as TestimonialItem[],
 };
 
-export const blogData = {
-  bgImage: 'assets/img/shape/banner.jpg',
+export const projectGalleryData = {
+  subTitle: 'Recent Gallery',
+  titleLine1: 'Latest & most recent',
+  titleLine2: 'completed projects',
+  loadMorePrompt: 'Are you interested to show more portfolios?',
+  loadMoreLabel: 'Load More',
+  items: [
+    {
+      image: 'assets/img/gallery/1.jpg',
+      shape: 'assets/img/shape/35.png',
+      category: 'Consulting, Recruitment',
+      title: 'Coping Under the Current Climate',
+      href: '#projects',
+      active: true,
+      delay: 0,
+    },
+    {
+      image: 'assets/img/gallery/3.jpg',
+      shape: 'assets/img/shape/35.png',
+      category: 'Consulting, Recruitment',
+      title: 'Purpose-Driven Employers Succeed',
+      href: '#projects',
+      delay: 100,
+    },
+    {
+      image: 'assets/img/gallery/2.jpg',
+      shape: 'assets/img/shape/35.png',
+      category: 'Consulting, Recruitment',
+      title: 'Nifty Teams Respond After Crisis',
+      href: '#projects',
+      delay: 150,
+    },
+    {
+      image: 'assets/img/gallery/4.jpg',
+      shape: 'assets/img/shape/35.png',
+      category: 'Consulting, Recruitment',
+      title: 'Share Statistics With Team Leader',
+      href: '#projects',
+      delay: 100,
+    },
+  ] as GalleryProject[],
+};
+
+export const contactData = {
+  shapeBg: 'assets/img/shape/37.png',
+  arrowShape: 'assets/img/shape/36.png',
+  title: 'Contact Information',
+  description:
+    'Plan upon yet way get cold spot its week. Almost do am or limits hearts. Resolve parties but why she shewing.',
+  hotline: '+4733378901',
+  location: '55 Main Street, The Grand Avenue 2nd Block, New York City',
+  email: 'info@agrul.com',
+  formSubTitle: 'Have Questions?',
+  formTitle: 'Send us a Message',
+};
+
+export const funFactorData = {
+  bgImage: 'assets/img/shape/41.png',
+  shapeImage: 'assets/img/shape/39.png',
+  items: [
+    { value: 56, operator: 'K', label: 'Happy Clients' },
+    { value: 98, operator: '%', label: 'Successfull Projects' },
+    { value: 25, operator: '+', label: 'Ongoing Projects' },
+  ] as FunFactItem[],
+};
+
+export const blogTwoData = {
   subTitle: 'Latest Blog',
   title: 'News & Update',
-  posts: [
+  featured: {
+    image: 'assets/img/blog/1.jpg',
+    tag: 'Finance',
+    author: 'Md Sohag',
+    date: '24 August, 2025',
+    title: 'Considered imprudence of he friendship many variations boisterous.',
+    excerpt:
+      'Easy mind life fact with see has bore ten. Parish any chatty can elinor direct for former. Up as meant widow equal.',
+    href: '#blog',
+    delay: 0,
+  } as BlogPost,
+  secondary: [
     {
-      image: 'assets/img/blog/4.jpg',
-      author: 'John Baus',
-      date: '12 August, 2025',
+      image: 'assets/img/blog/2.jpg',
+      tag: 'Success',
+      author: 'Md Sohag',
+      date: '16 August, 2025',
+      title: 'Perceived determine departure explained no forfeited he something an.',
+      href: '#blog',
+      delay: 150,
+    },
+    {
+      image: 'assets/img/blog/3.jpg',
+      tag: 'Analysis',
+      author: 'Md Sohag',
+      date: '18 August, 2025',
       title: 'Discovery incommode earnestly commanded if.',
       href: '#blog',
-      delay: 300,
-    },
-    {
-      image: 'assets/img/blog/5.jpg',
-      author: 'Mohon',
-      date: '12 July, 2025',
-      title: 'Expression acceptance imprudence particular',
-      href: '#blog',
-      delay: 500,
-    },
-    {
-      image: 'assets/img/blog/6.jpg',
-      author: 'Paul Tun',
-      date: '06 December, 2025',
-      title: 'Considered imprudence of technical friendship.',
-      href: '#blog',
-      delay: 700,
+      delay: 200,
     },
   ] as BlogPost[],
 };
 
-export const footerData = {
+export const footerTwoData = {
   bgImage: 'assets/img/shape/banner-8.jpg',
-  shape1: 'assets/img/shape/7.png',
-  shape2: 'assets/img/shape/9.png',
   aboutText:
-    'Excellence decisively nay man twins impression maximum contrasted remarkably is perfect.',
-  hours: [
-    { day: 'Monday – Sunday:', hour: '2pm – 2pm' },
-    { day: 'Sunday:', hour: 'Off Day' },
-  ],
+    'Nirman has been operating the construction market since 2016. Providing services in the line construction area, our main objective is to provide quality.',
   companyLinks: [
     { label: 'Company Profile', href: '#about' },
     { label: 'Help Center', href: '#choose' },
-    { label: 'Career', href: '#team' },
+    { label: 'Career', href: '#about' },
     { label: 'Plans & Pricing', href: '#services' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -393,5 +398,7 @@ export const footerData = {
     { label: 'IT Consulting', href: '#services' },
     { label: 'Backup & Recovery', href: '#services' },
   ],
-  newsletterText: 'Join our subscribers list to get the latest news and special offers.',
+  address: '1791 Yorkshire Circle Kitty Hawk, NC 27949, Old New York City',
+  phones: ['+012-345-6789', '+012-345-6789'],
+  emails: ['jony@gmail.com', 'info@example.com'],
 };
