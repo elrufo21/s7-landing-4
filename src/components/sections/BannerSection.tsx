@@ -8,46 +8,45 @@ export function BannerSection() {
       className="banner-area banner-style-two content-right overflow-hidden bg-cover"
       style={{ background: `url(${bannerData.bgImage})` }}
     >
-      <div className="banner-style-two-carousel">
-        <Swiper
-          modules={[Autoplay, Navigation]}
-          loop
-          autoplay={{ delay: 5000, disableOnInteraction: false }}
-          navigation={{
-            prevEl: '.banner-style-two-carousel .swiper-button-prev',
-            nextEl: '.banner-style-two-carousel .swiper-button-next',
-          }}
-        >
-          {bannerData.slides.map((slide) => (
-            <SwiperSlide key={slide.titleLine1} className="banner-style-two">
-              <div className="container">
-                <div className="row align-center">
-                  <div className="col-xl-7 col-lg-9">
-                    <div className="content">
-                      <h2>
-                        {slide.titleLine1} <br /> {slide.titleLine2}
-                      </h2>
-                      <p>{slide.description}</p>
-                      <div className="button">
-                        <a className="btn btn-theme btn-md radius animation" href={slide.ctaHref}>
-                          {slide.ctaLabel}
-                        </a>
-                      </div>
-                      <div className="shape-circle" />
+      <Swiper
+        className="banner-style-two-carousel"
+        modules={[Autoplay, Navigation]}
+        loop
+        autoplay={{ delay: 5000, disableOnInteraction: false }}
+        navigation={{
+          prevEl: '.banner-style-two-carousel .swiper-button-prev',
+          nextEl: '.banner-style-two-carousel .swiper-button-next',
+        }}
+      >
+        {bannerData.slides.map((slide) => (
+          <SwiperSlide key={slide.titleLine1} className="banner-style-two">
+            <div className="container">
+              <div className="row align-center">
+                <div className="col-xl-7 col-lg-9">
+                  <div className="content">
+                    <h2>
+                      {slide.titleLine1} <br /> {slide.titleLine2}
+                    </h2>
+                    <p>{slide.description}</p>
+                    <div className="button">
+                      <a className="btn btn-theme btn-md radius animation" href={slide.ctaHref}>
+                        {slide.ctaLabel}
+                      </a>
                     </div>
+                    <div className="shape-circle" />
                   </div>
                 </div>
-                <div className="banner-thumb">
-                  <img src={slide.illustration} alt="illustration" />
-                </div>
               </div>
-              <div
-                className="banner-shape-right"
-                style={{ background: `url(${slide.shapeImage})` }}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+              <div className="banner-thumb">
+                <img src={slide.illustration} alt="illustration" />
+              </div>
+            </div>
+            <div
+              className="banner-shape-right"
+              style={{ background: `url(${slide.shapeImage})` }}
+            />
+          </SwiperSlide>
+        ))}
 
         <div className="swiper-nav-left">
           <div className="swiper-button-prev" role="button" aria-label="Previous slide">
@@ -57,7 +56,7 @@ export function BannerSection() {
             <i className="fas fa-angle-right" />
           </div>
         </div>
-      </div>
+      </Swiper>
     </div>
   );
 }

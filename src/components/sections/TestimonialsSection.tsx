@@ -23,51 +23,50 @@ export function TestimonialsSection() {
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
-            <div className="testimonial-style-two-carousel swiper">
-              <Swiper
-                modules={[Autoplay, Pagination]}
-                slidesPerView={2}
-                spaceBetween={30}
-                loop
-                autoplay={{ delay: 4500, disableOnInteraction: false }}
-                pagination={{ el: '.testimonial-style-two-carousel .swiper-pagination', clickable: true }}
-                breakpoints={{
-                  0: { slidesPerView: 1, spaceBetween: 16 },
-                  992: { slidesPerView: 2, spaceBetween: 30 },
-                }}
-              >
-                {testimonialsTwoData.items.map((item) => (
-                  <SwiperSlide key={item.author}>
-                    <div className="testimonial-style-two">
-                      <img src={testimonialsTwoData.quoteImage} alt="Quote" />
-                      <div className="top-info">
-                        <h3>{item.title}</h3>
-                        <div className="testimonial-rating">
-                          <i className="fas fa-star" />
-                          <i className="fas fa-star" />
-                          <i className="fas fa-star" />
-                          <i className="fas fa-star" />
-                          <i className="fas fa-star-half-alt" />
-                        </div>
-                      </div>
-                      <div className="info">
-                        <p>{item.quote}</p>
-                      </div>
-                      <div className="provider">
-                        <div className="content">
-                          <h4>{item.author}</h4>
-                          <span>{item.country}</span>
-                        </div>
-                        <div className="thumb">
-                          <img src={item.logo} alt="Logo" />
-                        </div>
+            <Swiper
+              className="testimonial-style-two-carousel"
+              modules={[Autoplay, Pagination]}
+              slidesPerView={2}
+              spaceBetween={30}
+              loop
+              autoplay={{ delay: 4500, disableOnInteraction: false }}
+              pagination={{ el: '.testimonial-style-two-carousel .swiper-pagination', clickable: true }}
+              breakpoints={{
+                0: { slidesPerView: 1, spaceBetween: 16 },
+                992: { slidesPerView: 2, spaceBetween: 30 },
+              }}
+            >
+              {testimonialsTwoData.items.map((item) => (
+                <SwiperSlide key={item.author}>
+                  <div className="testimonial-style-two">
+                    <img src={testimonialsTwoData.quoteImage} alt="Quote" />
+                    <div className="top-info">
+                      <h3>{item.title}</h3>
+                      <div className="testimonial-rating">
+                        <i className="fas fa-star" />
+                        <i className="fas fa-star" />
+                        <i className="fas fa-star" />
+                        <i className="fas fa-star" />
+                        <i className="fas fa-star-half-alt" />
                       </div>
                     </div>
-                  </SwiperSlide>
-                ))}
-              </Swiper>
+                    <div className="info">
+                      <p>{item.quote}</p>
+                    </div>
+                    <div className="provider">
+                      <div className="content">
+                        <h4>{item.author}</h4>
+                        <span>{item.country}</span>
+                      </div>
+                      <div className="thumb">
+                        <img src={item.logo} alt="Logo" />
+                      </div>
+                    </div>
+                  </div>
+                </SwiperSlide>
+              ))}
               <div className="swiper-pagination" />
-            </div>
+            </Swiper>
           </div>
         </div>
       </div>

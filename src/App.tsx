@@ -23,19 +23,17 @@ export function App() {
     <>
       <Preloader />
       <Header />
-      <main>
-        <BannerSection />
-        <FeaturesSection />
-        <ServicesSection />
-        <PartnerSection />
-        <AboutSection />
-        <WhyChooseUsSection onOpenVideo={setVideoUrl} />
-        <TestimonialsSection />
-        <ProjectsSection />
-        <ContactSection />
-        <FunFactorSection />
-        <BlogSection />
-      </main>
+      <BannerSection />
+      <FeaturesSection />
+      <ServicesSection />
+      <PartnerSection />
+      <AboutSection />
+      <WhyChooseUsSection onOpenVideo={setVideoUrl} />
+      <TestimonialsSection />
+      <ProjectsSection />
+      <ContactSection />
+      <FunFactorSection />
+      <BlogSection />
       <Footer />
       <ScrollToTop />
       <VideoModal videoUrl={videoUrl} onClose={() => setVideoUrl(null)} />
