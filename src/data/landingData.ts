@@ -1,7 +1,13 @@
+export interface NavMegaColumn {
+  title: string;
+  links: { label: string; href: string }[];
+}
+
 export interface NavItem {
   label: string;
   href: string;
   children?: { label: string; href: string }[];
+  megaColumns?: NavMegaColumn[];
 }
 
 export interface BannerSlide {
@@ -81,11 +87,25 @@ export const navigationItems: NavItem[] = [
   {
     label: 'Pages',
     href: '#about',
-    children: [
-      { label: 'Features', href: '#features' },
-      { label: 'About Us', href: '#about' },
-      { label: 'Why Choose Us', href: '#choose' },
-      { label: 'Projects', href: '#projects' },
+    megaColumns: [
+      {
+        title: 'Get Started',
+        links: [
+          { label: 'Features', href: '#features' },
+          { label: 'Our Services', href: '#services' },
+          { label: 'About Us', href: '#about' },
+          { label: 'Why Choose Us', href: '#choose' },
+        ],
+      },
+      {
+        title: 'Explore',
+        links: [
+          { label: 'Testimonials', href: '#testimonials' },
+          { label: 'Recent Projects', href: '#projects' },
+          { label: 'Latest Blog', href: '#blog' },
+          { label: 'Contact Us', href: '#contact' },
+        ],
+      },
     ],
   },
   { label: 'Services', href: '#services' },

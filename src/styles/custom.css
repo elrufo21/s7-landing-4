@@ -39,6 +39,19 @@ nav.navbar.validnavs.sticked {
     opacity: 1;
     visibility: visible;
   }
+
+  nav.navbar.validnavs .megamenu-style-three ul.dropdown-menu.megamenu-content {
+    max-width: 640px;
+    padding: 50px 60px !important;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+  }
+
+  .megamenu-style-three .col-menu-wrap {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
 }
 
 .tenki-scroll-top {

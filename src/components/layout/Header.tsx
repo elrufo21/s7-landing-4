@@ -53,21 +53,31 @@ export function Header() {
 
             <ul className="nav navbar-nav navbar-center">
               {navigationItems.map((item) => {
+                const hasMega = Boolean(item.megaColumns?.length);
                 const hasChildren = Boolean(item.children?.length);
+                const hasSubmenu = hasMega || hasChildren;
                 const isDropdownOpen = openDropdown === item.label;
+
+                const liClasses = [
+                  hasSubmenu ? 'dropdown' : '',
+                  hasMega ? 'megamenu-fw megamenu-style-three' : '',
+                  isDropdownOpen ? 'on' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ');
 
                 return (
                   <li
                     key={item.label}
-                    className={`${hasChildren ? 'dropdown' : ''} ${isDropdownOpen ? 'on' : ''}`.trim()}
-                    onMouseEnter={() => hasChildren && setOpenDropdown(item.label)}
-                    onMouseLeave={() => hasChildren && setOpenDropdown(null)}
+                    className={liClasses || undefined}
+                    onMouseEnter={() => hasSubmenu && setOpenDropdown(item.label)}
+                    onMouseLeave={() => hasSubmenu && setOpenDropdown(null)}
                   >
                     <a
                       href={item.href}
-                      className={hasChildren ? 'dropdown-toggle' : undefined}
+                      className={hasSubmenu ? 'dropdown-toggle' : undefined}
                       onClick={(e) => {
-                        if (hasChildren) {
+                        if (hasSubmenu) {
                           e.preventDefault();
                           setOpenDropdown((prev) => (prev === item.label ? null : item.label));
                         } else {
@@ -77,6 +87,36 @@ export function Header() {
                     >
                       {item.label}
                     </a>
+
+                    {item.megaColumns && (
+                      <ul
+                        className="dropdown-menu megamenu-content"
+                        role="menu"
+                        style={isDropdownOpen ? { display: 'block' } : undefined}
+                      >
+                        <li>
+                          <div className="col-menu-wrap">
+                            {item.megaColumns.map((col) => (
+                              <div key={col.title} className="col-menu">
+                                <h6 className="title">{col.title}</h6>
+                                <div className="content">
+                                  <ul className="menu-col">
+                                    {col.links.map((link) => (
+                                      <li key={link.label}>
+                                        <a href={link.href} onClick={handleLinkClick}>
+                                          {link.label}
+                                        </a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </li>
+                      </ul>
+                    )}
+
                     {item.children && (
                       <ul
                         className="dropdown-menu"

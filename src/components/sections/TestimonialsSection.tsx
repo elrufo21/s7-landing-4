@@ -5,6 +5,7 @@ import { testimonialsTwoData } from '../../data/landingData';
 export function TestimonialsSection() {
   return (
     <div
+      id="testimonials"
       className="testimonials-style-two-area bg-dark default-padding-top half-shape-light-bottom"
       style={{ backgroundImage: `url(${testimonialsTwoData.bgImage})` }}
     >
