@@ -20,6 +20,19 @@ nav.navbar.validnavs.sticked {
 }
 
 @media (min-width: 1024px) {
+  nav.navbar.validnavs.mobile-sidenav #navbar-menu.navbar-collapse.collapse {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    display: flex !important;
+  }
+
   nav.navbar.validnavs ul.nav > li.dropdown:hover > ul.dropdown-menu,
   nav.navbar.validnavs ul.nav > li.dropdown.on > ul.dropdown-menu {
     display: block;
