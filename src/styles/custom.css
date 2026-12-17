@@ -52,6 +52,11 @@ nav.navbar.validnavs.sticked {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
   }
+
+  nav.navbar.validnavs ul.dropdown-menu.megamenu-content .content {
+    display: block !important;
+    height: auto !important;
+  }
 }
 
 .tenki-scroll-top {
