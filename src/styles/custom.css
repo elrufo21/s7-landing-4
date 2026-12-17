@@ -6,39 +6,26 @@ html {
   height: 100%;
 }
 
-.navbar.validnavs.sticked {
+nav.navbar.validnavs.navbar-fixed {
+  z-index: 999 !important;
+}
+
+nav.navbar.validnavs.sticked {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   background: #fff !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  z-index: 999;
 }
 
-.tenki-mobile-nav {
-  background: #fff;
-  padding: 16px 24px;
-  border-top: 1px solid #eceef4;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
-}
-
-.tenki-mobile-nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.tenki-mobile-nav li {
-  border-bottom: 1px solid #f2f4f8;
-}
-
-.tenki-mobile-nav a {
-  display: block;
-  padding: 10px 0;
-  color: #1f2430;
-  font-weight: 600;
-  text-decoration: none;
+@media (min-width: 1024px) {
+  nav.navbar.validnavs ul.nav > li.dropdown:hover > ul.dropdown-menu,
+  nav.navbar.validnavs ul.nav > li.dropdown.on > ul.dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 .tenki-scroll-top {
